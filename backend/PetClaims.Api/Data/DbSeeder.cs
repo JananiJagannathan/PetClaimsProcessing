@@ -21,8 +21,8 @@ namespace PetClaims.Api.Data
                     PetType = "Dog",
                     Breed = "Labrador",
 
-                    StartDate = new DateTime(2026, 1, 1),
-                    EndDate = new DateTime(2026, 12, 31),
+                    StartDate = new DateTime(2026, 1, 1, 0, 0, 0, DateTimeKind.Utc),
+                    EndDate = new DateTime(2026, 12, 31, 0, 0, 0, DateTimeKind.Utc),
 
                     Coverage = "Accident and Illness",
                     AnnualLimit = 50000,
@@ -38,8 +38,8 @@ namespace PetClaims.Api.Data
                     PetType = "Cat",
                     Breed = "Persian",
 
-                    StartDate = new DateTime(2025, 1, 1),
-                    EndDate = new DateTime(2025, 12, 31),
+                    StartDate = new DateTime(2025, 1, 1, 0, 0, 0, DateTimeKind.Utc),
+                    EndDate = new DateTime(2025, 12, 31, 0, 0, 0, DateTimeKind.Utc),
 
                     Coverage = "Accident and Illness",
                     AnnualLimit = 30000,
@@ -55,8 +55,8 @@ namespace PetClaims.Api.Data
                     PetType = "Dog",
                     Breed = "Golden Retriever",
 
-                    StartDate = new DateTime(2026, 1, 1),
-                    EndDate = new DateTime(2026, 12, 31),
+                    StartDate = new DateTime(2026, 1, 1, 0, 0, 0, DateTimeKind.Utc),
+                    EndDate = new DateTime(2026, 12, 31, 0, 0, 0, DateTimeKind.Utc),
 
                     Coverage = "Comprehensive",
                     AnnualLimit = 40000,
@@ -64,59 +64,60 @@ namespace PetClaims.Api.Data
                     ReimbursementPercentage = 90,
                     Status = "Active"
                 },
+
                 new Policy
-{
-    PolicyNumber = "POL004",
-    PetName = "Snowy",
-    PetType = "Rabbit",
-    Breed = "Holland Lop",
+                {
+                    PolicyNumber = "POL004",
+                    PetName = "Snowy",
+                    PetType = "Rabbit",
+                    Breed = "Holland Lop",
 
-    StartDate = new DateTime(2026, 1, 1),
-    EndDate = new DateTime(2026, 12, 31),
+                    StartDate = new DateTime(2026, 1, 1, 0, 0, 0, DateTimeKind.Utc),
+                    EndDate = new DateTime(2026, 12, 31, 0, 0, 0, DateTimeKind.Utc),
 
-    Coverage = "Comprehensive",
-    AnnualLimit = 45000,
-    Deductible = 800,
-    ReimbursementPercentage = 85,
-    Status = "Active"
-},
-new Policy
-{
-    PolicyNumber = "POL005",
-    PetName = "Rio",
-    PetType = "Parrot",
-    Breed = "Macaw",
+                    Coverage = "Comprehensive",
+                    AnnualLimit = 45000,
+                    Deductible = 800,
+                    ReimbursementPercentage = 85,
+                    Status = "Active"
+                },
 
-    StartDate = new DateTime(2026, 1, 1),
-    EndDate = new DateTime(2026, 12, 31),
+                new Policy
+                {
+                    PolicyNumber = "POL005",
+                    PetName = "Rio",
+                    PetType = "Parrot",
+                    Breed = "Macaw",
 
-    Coverage = "Accident and Illness",
-    AnnualLimit = 35000,
-    Deductible = 600,
-    ReimbursementPercentage = 75,
-    Status = "Active"
-},
-new Policy
-{
-    PolicyNumber = "POL006",
-    PetName = "Lily",
-    PetType = "Cat",
-    Breed = "Persian",
+                    StartDate = new DateTime(2026, 1, 1, 0, 0, 0, DateTimeKind.Utc),
+                    EndDate = new DateTime(2026, 12, 31, 0, 0, 0, DateTimeKind.Utc),
 
-    StartDate = new DateTime(2026, 1, 1),
-    EndDate = new DateTime(2026, 12, 31),
+                    Coverage = "Accident and Illness",
+                    AnnualLimit = 35000,
+                    Deductible = 600,
+                    ReimbursementPercentage = 75,
+                    Status = "Active"
+                },
 
-    Coverage = "Comprehensive",
-    AnnualLimit = 55000,
-    Deductible = 900,
-    ReimbursementPercentage = 85,
-    Status = "Active"
-}
+                new Policy
+                {
+                    PolicyNumber = "POL006",
+                    PetName = "Lily",
+                    PetType = "Cat",
+                    Breed = "Persian",
 
+                    StartDate = new DateTime(2026, 1, 1, 0, 0, 0, DateTimeKind.Utc),
+                    EndDate = new DateTime(2026, 12, 31, 0, 0, 0, DateTimeKind.Utc),
+
+                    Coverage = "Comprehensive",
+                    AnnualLimit = 55000,
+                    Deductible = 900,
+                    ReimbursementPercentage = 85,
+                    Status = "Active"
+                }
             };
 
             await context.Policies.AddRangeAsync(policies);
-
             await context.SaveChangesAsync();
         }
     }
